@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Detection</title>
+</head>
+<body>
+
+<h2>🌿 Plant Disease Detection</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Predict</button>
+</form>
+
+{% if uploaded_file_url %}
+    <h3>Uploaded Image:</h3>
+    <img src="{{ uploaded_file_url }}" width="300">
+{% endif %}
+
+{% if result == "Healthy" %}
+    <h2 style="color:green;">🌿 {{ result }}</h2>
+{% else %}
+    <h2 style="color:red;">⚠ {{ result }}</h2>
+{% endif %}
+<p>Confidence: {{ confidence }}%</p>
+
+</body>
+</html>

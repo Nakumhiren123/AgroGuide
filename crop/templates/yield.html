@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yield Prediction</title>
+</head>
+<body>
+    <h2>🌾 Yield Prediction System</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Predict Yield</button>
+    </form>
+
+    {% if result %}
+        <h3>Predicted Yield: {{ result }} tons/hectare</h3>
+    {% endif %}
+</body>
+</html>

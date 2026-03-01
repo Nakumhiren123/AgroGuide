@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fertilizer Recommendation</title>
+</head>
+<body>
+    <h2>🌿 Fertilizer Recommendation System</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Predict Fertilizer</button>
+    </form>
+
+    {% if result %}
+        <h3>Recommended Fertilizer: {{ result }}</h3>
+    {% endif %}
+</body>
+</html>
